@@ -1,7 +1,63 @@
 # Backup Source Code
 
-Go to the parent directory containing the Drupal project and run the below command: 
+1. Go to the parent directory containing the Drupal project
+
+2. Run the below command: 
 
 ```
-tar -czvf cab.tar.gz cab
+tar -czvf yyyy-mm-dd-sitename.tar.gz foldername
 ```
+
+Use the naming convention to maintain consistency. 
+
+This can later be unzipped with: 
+
+```
+tar -xzvf yyyy-mm-dd-sitename.tar.gz
+```
+
+# Backup Database
+
+## Exporting Database
+
+1. Open MySQLWorkbench.
+
+2. Click `Server` > `Data Export`.
+
+3. Checkmark which database to export. 
+
+4. Under **Export Options** click `Export to Self-Contained File`. 
+
+5. In the file path, change the name of the file to `yyyy-mm-dd-sitename.sql`.
+
+6. Click `Start Export`. 
+
+### Converting to old SQL Versions
+
+The export from the latest SQL version (8.0.34) needs to be converted before importing into an older SQL version due to differences in character set and collation. This can be done with the below commands: 
+
+1. Convert Collation.
+
+```
+sed -i '' s/utf8mb4_0900_ai_ci/utf8_general_ci/g dump-name.sql
+```
+
+2. Convert Character Set.
+
+```
+sed -i '' s/utf8mb4/utf8/g dump-name.sql
+```
+
+## Importing Database
+
+1. Open MySQLWorkbench.
+
+2. Under Schemas open the database and the Tables dropdown. Select all tables and right click them, then click `Drop all # tables` and confirm. 
+
+3. Click `Server` > `Data Import`.
+
+4. Under **Import Options** click `Import from Self-Contained File`.
+
+5. Beside the file path click the 3 dots and browse for the database backup.
+
+6. Under `Default Schema to be Imported To` and select the database from the dropdown.
