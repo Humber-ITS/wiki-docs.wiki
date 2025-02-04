@@ -30,6 +30,8 @@ tar -xzvf yyyy-mm-dd-sitename.tar.gz
 
 # Backup Database
 
+The database contains content, entity data, and a large number of tables required for many modules to function. 
+
 ## Exporting Database
 
 1. Open MySQLWorkbench.
@@ -46,7 +48,11 @@ tar -xzvf yyyy-mm-dd-sitename.tar.gz
 
 ### Converting to old SQL Versions
 
-The export from the latest SQL version (8.0.34) needs to be converted before importing into an older SQL version due to differences in character set and collation. This can be done with the below commands: 
+The export from the latest SQL version (8.0.34) needs to be converted before importing into an older SQL version due to differences in character set and collation. 
+
+**Note:** Make a copy of the database dump, and only change the collation on one of the copies. This will ensure that you have a backup that can be imported into both database versions, and will provide redundancy against corruption. 
+
+This can be done with the below commands: 
 
 1. Convert Collation.
 
@@ -61,6 +67,8 @@ sed -i '' s/utf8mb4/utf8/g dump-name.sql
 ```
 
 ## Importing Database
+
+Make sure the correct SQL dump is imported to the correct database. 
 
 1. Open MySQLWorkbench.
 
