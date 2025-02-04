@@ -2,7 +2,7 @@
 
 A complete Drupal Website backup consists of a zip file containing the website source code, and a dump of the SQL database. Drupal Websites are strongly coupled with their databases, so it is important to back up both of these at the same time and to only restore the website from matching source code & database backups. 
 
-*Note:* If the database backup does not match the source code backup, this can result in database corruption, and a potential for many hard to diagnose errors. 
+**Note:** If the database backup does not match the source code backup, this can result in database corruption, and a potential for many hard to diagnose errors. 
 
 # Backup Source Code
 
