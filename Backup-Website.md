@@ -6,6 +6,10 @@ A complete Drupal Website backup consists of a zip file containing the website s
 
 # Backup Source Code
 
+The sourcecode is essentially Drupal Core, and custom module and theme files which make up the website.
+
+# Zip
+
 1. Go to the parent directory containing the Drupal project
 
 2. Run the below command: 
@@ -15,6 +19,8 @@ tar -czvf yyyy-mm-dd-sitename.tar.gz foldername
 ```
 
 Use the naming convention to maintain consistency. 
+
+# Unzip
 
 This can later be unzipped with: 
 
