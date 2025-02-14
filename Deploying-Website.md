@@ -22,6 +22,24 @@ Before preparing for deployment, [backup the local website](https://github.com/H
 
 In order to prepare for deployment, both the develop and main branch needs to be pushed to origin. 
 
+## Importing Database
+
+Make sure the correct SQL dump is imported to the correct database. For example, for staging & production use the `57` version of the SQL dump. 
+
+**Note:** When deploying an existing site, you must go into SQL workbench and drop the database tables first, or importing may yield unexpected results.
+
+1. Open MySQLWorkbench.
+
+2. Under Schemas open the database and the Tables dropdown. Select all tables and right click them, then click `Drop all # tables` and confirm. 
+
+3. Click `Server` > `Data Import`.
+
+4. Under **Import Options** click `Import from Self-Contained File`.
+
+5. Beside the file path click the 3 dots and browse for the database backup.
+
+6. Under `Default Schema to be Imported To` and select the database from the dropdown.
+
 ## Importing the Source-code
 
 1. Connect to the staging or production servers using SSH. 
@@ -53,24 +71,6 @@ drush cache:rebuild
 chmod 775 -R *
 chmod 777 -R web/sites/default/files
 ```
-
-## Importing Database
-
-Make sure the correct SQL dump is imported to the correct database. For example, for staging & production use the `57` version of the SQL dump. 
-
-**Note:** When deploying an existing site, you must go into SQL workbench and drop the database tables first, or importing may yield unexpected results.
-
-1. Open MySQLWorkbench.
-
-2. Under Schemas open the database and the Tables dropdown. Select all tables and right click them, then click `Drop all # tables` and confirm. 
-
-3. Click `Server` > `Data Import`.
-
-4. Under **Import Options** click `Import from Self-Contained File`.
-
-5. Beside the file path click the 3 dots and browse for the database backup.
-
-6. Under `Default Schema to be Imported To` and select the database from the dropdown.
 
 # Updating a Live Site
 
