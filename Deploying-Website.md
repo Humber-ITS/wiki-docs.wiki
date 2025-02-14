@@ -58,6 +58,8 @@ chmod 777 -R web/sites/default/files
 
 Make sure the correct SQL dump is imported to the correct database. For example, for staging & production use the `57` version of the SQL dump. 
 
+**Note:** When deploying an existing site, you must go into SQL workbench and drop the database tables first, or importing may yield unexpected results.
+
 1. Open MySQLWorkbench.
 
 2. Under Schemas open the database and the Tables dropdown. Select all tables and right click them, then click `Drop all # tables` and confirm. 
@@ -69,3 +71,46 @@ Make sure the correct SQL dump is imported to the correct database. For example,
 5. Beside the file path click the 3 dots and browse for the database backup.
 
 6. Under `Default Schema to be Imported To` and select the database from the dropdown.
+
+# Updating a Live Site
+
+In the event that significant changes were made on the production website, it might make sense to import the source-code changes to the production website. The difference here is that rather than importing the source code and the database, we are just importing the source code and using drush processes to update the existing database with new records. 
+
+## Importing the Source-code
+
+1. Connect to the staging or production servers using SSH. 
+2. Set the website to maintenance mode and `git reset --hard` in preparation for `git pull`. 
+
+```
+drush state:set system.maintenance_mode 1
+drush cache:rebuild
+git reset --hard
+```
+
+3. Git pull the develop branch into the staging server, or the main branch into the production server. 
+
+```
+git pull
+```
+
+4. If the `/files` directory contains anything, delete the contents of the directory, and drag in the files from the local website using an app like Cyberduck.
+5. Install new packages with composer and deploy with drush.
+
+```
+composer install --no-dev
+drush deploy
+```
+
+6. Disable maintenance mode and rebuild the cache.
+
+```
+drush state:set system.maintenance_mode 0
+drush cache:rebuild
+```
+
+7. Fix permissions. This ensures that the source code and files directory have the correct permissions to ensure security and functionality. 
+
+```
+chmod 775 -R *
+chmod 777 -R web/sites/default/files
+```
