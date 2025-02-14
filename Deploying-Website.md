@@ -18,9 +18,41 @@ Deploying the ITS website consists of:
 
 ## Preparing for Deployment
 
-Before preparing for deployment, backup the local website.
+Before preparing for deployment, [backup the local website](https://github.com/Humber-ITS/wiki-docs/wiki/Backup-Website). 
 
 In order to prepare for deployment, both the develop and main branch needs to be pushed to origin. 
+
+## Importing the Source-code
+
+1. Connect to the staging or production servers using SSH. 
+2. Set the website to maintenance mode and `git reset --hard` in preparation for `git pull`. 
+
+```
+drush state:set system.maintenance_mode 1
+drush cache:rebuild
+git reset --hard
+```
+
+3. Git pull the develop branch into the staging server, or the main branch into the production server. 
+
+```
+git pull
+```
+
+4. If the `/files` directory contains anything, delete the contents of the directory, and drag in the files from the local website using an app like Cyberduck.
+5. Disable maintenance mode and rebuild the cache.
+
+```
+drush state:set system.maintenance_mode 0
+drush cache:rebuild
+```
+
+6. Fix permissions. This ensures that the source code and files directory have the correct permissions to ensure security and functionality. 
+
+```
+chmod 775 -R *
+chmod 777 -R web/sites/default/files
+```
 
 ## Importing Database
 
