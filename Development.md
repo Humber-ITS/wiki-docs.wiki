@@ -39,7 +39,7 @@ This generates a new theme in the `/themes` directory which can then be installe
 
 The custom theme should be placed into the `project-folder/web/themes` directory.
 
-## Use SCSS not CSS
+## SCSS
 
 While Drupal works with CSS, we decided to go with SCSS because of the benefits this provided. SCSS is class based and far easier to maintain than CSS, and it also provides additional useful features.
 
