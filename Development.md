@@ -64,6 +64,18 @@ The easiest way to organize SCSS files within a theme is with the following fold
             └── layout
 ```
 
+### Abstracts
+
+This folder houses files containing mutually accessible styles which can be imported into other files using `@use "../abstracts" as *;`. Examples of style you might want to reuse throughout the site are `_colors.scss`, `_variables.scss`, `_breakpoints.scss` and more.
+
+To get this to work, it is necessary to create an `_index.scss` file in the `abstracts/` directory, and `@forward` each file you want to be able to `@use` in other files:
+
+```
+@forward './breakpoints';
+@forward './colors';
+@forward './variables';
+```
+
 ### Base
 
 Contains base styling for elements such as html, ul, headers, or any other style you want to apply to all elements across the site.
