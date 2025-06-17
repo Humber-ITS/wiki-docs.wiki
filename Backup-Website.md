@@ -12,17 +12,25 @@ The sourcecode is essentially Drupal Core, and custom module and theme files whi
 
 1. Go to the parent directory containing the Drupal project
 
-2. Run the below command: 
+2. Run one of the below commands: 
+
+### From Parent Folder on Local
 
 ```
 tar -czvf yyyy-mm-dd-sitename.tar.gz foldername
 ```
 
-Use the naming convention to maintain consistency. 
+### From Site Root on Staging or Production
+
+```
+tar -czvf /home/ciesinsg/backups/yyyy-mm-dd-sitename.tar.gz .
+```
+
+**Note:** The `/home/ciesinsg/backups` should be changed to your username, or adjusted in the future if the server architecture changes.
 
 ## Unzip
 
-This can later be unzipped with: 
+This can later be unzipped by dragging it into the desired parent folder and running the below command: 
 
 ```
 tar -xzvf yyyy-mm-dd-sitename.tar.gz
@@ -32,7 +40,7 @@ tar -xzvf yyyy-mm-dd-sitename.tar.gz
 
 The database contains content, entity data, and a large number of tables required for many modules to function. 
 
-## Exporting Database
+## Exporting Database using MySQL Workbench (Local)
 
 1. Open MySQLWorkbench.
 
@@ -65,3 +73,13 @@ sed -i '' s/utf8mb4_0900_ai_ci/utf8_general_ci/g dump-name.sql
 ```
 sed -i '' s/utf8mb4/utf8/g dump-name.sql
 ```
+
+## Exporting Database using mysqldump (Staging & Production)
+
+You can export the database from the website root folder on the staging or production sites by running the below code:
+
+```
+mysqldump -h (connection string) -u (user) -p --no-tablespaces --column-statistics=0 --set-gtid-purged=OFF cab > /home/ciesinsg/backups/yyyy-mm-dd-site-name.sql
+```
+
+Enter the connection string, sql uername and site name. Once you run this, it will prompt you for the SQL user pass before creating a database dump. 
