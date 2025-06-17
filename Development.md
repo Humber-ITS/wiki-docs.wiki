@@ -14,3 +14,4 @@ This generates a new theme in the `/themes` directory which can then be installe
 
 ## Using the Custom Theme in a Drupal Site
 
+The custom theme should be placed into the `project-folder/web/themes` directory.
