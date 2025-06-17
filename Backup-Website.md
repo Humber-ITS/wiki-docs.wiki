@@ -83,3 +83,5 @@ mysqldump -h (connection string) -u (user) -p --no-tablespaces --column-statisti
 ```
 
 Enter the connection string, sql uername and site name. Once you run this, it will prompt you for the SQL user pass before creating a database dump. 
+
+Note: This will dump the staging/production version of the database which should be on an older version than local. This means it is backwards compatible and does not need to be converted to an older SQL version or collation - it is simply ready to go out of the box.
