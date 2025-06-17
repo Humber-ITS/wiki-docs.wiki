@@ -39,6 +39,53 @@ This generates a new theme in the `/themes` directory which can then be installe
 
 The custom theme should be placed into the `project-folder/web/themes` directory.
 
+## Use SCSS not CSS
+
+While Drupal works with CSS, we decided to go with SCSS because of the benefits this provided. SCSS is class based and far easier to maintain than CSS, and it also provides additional useful features.
+
+SCSS can be useful for nesting style code within classes so that duplicate code can be easily avoided. It also helps with readability and provides other useful functions.
+
+### Folder Organization 
+
+The easiest way to organize SCSS files within a theme is with the following folder structure:
+
+```
+.
+└── theme-name/
+    ├── css
+    ├── fonts
+    ├── images
+    ├── js
+    └── src/
+        └── scss/
+            ├── abstracts
+            ├── base
+            ├── components
+            └── layout
+```
+
+### Base
+
+Contains base styling for elements such as html, ul, headers, or any other style you want to apply to all elements across the site.
+
+### Components
+
+Contains style code for specific components on the site. For example, you may create a breadcrumb.scss file in the components folder to house all of the style for the breadcrumb component.
+
+### Layout
+
+Contains style code for specific pages or larger components which themselves contain components. An example for this might be navigation, forms, containers, or specific pages.
+
+### Compiling SCSS
+
+You can compile the SCSS files with any SCSS compiler. The easiest way is to use a custom script watch.sh which can be provided by George Ciesinski or found in the website root of the ITS or CAB websites. Once this script has been added to website root, it can be ran with: 
+
+```
+npm run watch
+```
+
+**Note:** This script creates a `watch.lock` file in website root to prevent a duplicate instance of the script from starting. You **must** close the script by going to the console and clicking **ENTER** which deletes this lock file. Closing the script improperly results in the .lock file failing to be deleted, so to start it again you must manually delete the `watch.lock` file and try running the watch file again.
+
 # Drupal Docs
 
 1. [Drupal API](https://api.drupal.org/api/drupal/10)
