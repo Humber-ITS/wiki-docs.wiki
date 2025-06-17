@@ -1,1 +1,1 @@
-* [Home](https://github.com/Humber-ITS/wiki-docs/wiki)
+1. [Home](https://github.com/Humber-ITS/wiki-docs/wiki)
