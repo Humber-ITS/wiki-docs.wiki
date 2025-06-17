@@ -8,7 +8,7 @@ The issue arises when the production database changes so drastically that the lo
 
 Deploying the ITS website consists of: 
 
-1. Pushing the changes from Local to origin
+1. Pushing the local changes to origin
 2. Pulling them to staging and production
 3. Exporting the local database and converting the collation
 4. Importing the database to staging and production
