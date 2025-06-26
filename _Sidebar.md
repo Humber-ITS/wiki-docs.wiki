@@ -3,3 +3,4 @@
 3. [Backup](https://github.com/Humber-ITS/wiki-docs/wiki/Backup-Website)
 4. [Deploy](https://github.com/Humber-ITS/wiki-docs/wiki/Deploying-Website)
 5. [Website Standards](https://github.com/Humber-ITS/wiki-docs/wiki/Website-Standards)
+6. [Drupal Config](https://github.com/Humber-ITS/wiki-docs/wiki/Drupal-Config)
