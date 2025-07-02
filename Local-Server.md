@@ -122,3 +122,65 @@ After [Configuring Virtual Hosts](http://127.0.0.1:8000/developer-tools/#configu
 ```
 127.0.0.1       its.test
 ```
+
+# Composer
+
+In order to make maintenance easier, you can use [Composer](https://getcomposer.org/).
+
+## Installing PHP
+
+Homebrew is required in order to install PHP. Please visit the TechZone for help installing Homebrew.
+
+1. Search for and open “Terminal” in your app drawer.
+2. Run the command: `brew install php`
+3. Test your PHP installation by running: `which php` -> which should output -> `/opt/homebrew/bin/php`
+
+**Note:** These instructions are not guaranteed to work on Intel Macbooks and were created for Apple Silicon.
+
+## Installing Composer
+
+### Requirements
+
+1. Homebrew
+2. PHP
+3. Apple Mac with Apple Silicon chip (M1 or M2 chip)
+
+**Notes:** 
+
+1. It is recommended to install Composer in the `/usr/local/bin` directory as this directory is already included in the `$PATH`. This means that you can invoke composer in the Terminal without manually adding the composer install directory to `$PATH`. The steps to do this are outlined in the next section.
+2. The steps after and including step 4 are taken from [these instructions](https://getcomposer.org/doc/). It is important to run the below steps 1-3 for installation on Apple Silicon (M1 & M2 chip) Macbooks because the `/usr/local/bin` folder is controlled by PAM by default, and simply following the instructions in the link will result in the Terminal blocking the command.
+
+### Instructions
+
+1. Search for and open **Terminal** in your app drawer.
+2. Change directories to `/usr/local/bin` by copying and pasting the following command into the Terminal: cd `/usr/local/bin`
+3. Take ownership of the `/usr/local/bin` folder by copying and pasting the below command into the Terminal:
+
+```
+sudo chown -R $(whoami) /usr/local/bin
+```
+
+If prompted for a password, enter your Microsoft 365 password.
+
+4. Download install files running the command:
+
+```
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+```
+5. Verify the download file integrity:
+
+```
+php -r "if (hash_file('sha384', 'composer-setup.php') === 'e21205b207c3ff031906575712edab6f13eb0b361f2085f1f1237b7126d785e826a450292b6cfd1d64d92e6563bbde02') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+```
+
+**Note:** If the Terminal outputs Installer verified, continue from step 6. If it instead outputs Installer corrupt, read the INSTALLER CORRUPT ERROR section below these instructions before continuing.
+
+6. Install composer by running the command: `php composer-setup.php`
+
+7. Delete the installer by running the command: `php -r "unlink('composer-setup.php');"`
+
+8. Rename composer by running the command: `sudo mv composer.phar composer`
+
+**Note:** This step is important for the Terminal to globally recognize commands starting with composer. Otherwise you will need to use `composer.phar` instead of `composer` which may result in unexpected bugs.
+
+9. Test the installation by running the command: `which composer` -> which should output -> `/usr/local/bin/composer`
