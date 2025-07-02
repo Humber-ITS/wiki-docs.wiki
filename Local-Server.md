@@ -184,3 +184,13 @@ php -r "if (hash_file('sha384', 'composer-setup.php') === 'e21205b207c3ff0319065
 **Note:** This step is important for the Terminal to globally recognize commands starting with composer. Otherwise you will need to use `composer.phar` instead of `composer` which may result in unexpected bugs.
 
 9. Test the installation by running the command: `which composer` -> which should output -> `/usr/local/bin/composer`
+
+### Installer Corrupt Error
+
+It is very likely that you will get the error Installer corrupt when attempting Step 5 of this installation. The reason for this is that step 5 uses a hash to verify the integrity of the download, but the hash will change with each new version of composer.
+
+If this happens, start once again from Step 4.
+
+When you get to Step 5, go to https://getcomposer.org/download/ and copy & paste the line starting with php -r "if (hash_file… into the Terminal in place of the command listed in Step 5. This will ensure that the current and latest hash is used to verify the integrity of the file.
+
+Continue the remaining instructions until installation is complete.
