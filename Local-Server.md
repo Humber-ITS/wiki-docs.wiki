@@ -100,7 +100,25 @@ Now that Virtual Hosts have been enabled, you can create new configurations in t
 ```
 
 **ServerName:** This is the root URL 
+
 **ServerAlias:** This is similar to the root URL but with a wildcard for the prefix 
+
 **DocumentRoot:** This is the web directory of the Drupal site 
+
 **Directory:** This is the same web directory as Document root
 
+**Note:** The `.test` domain can be used to differentiate the sites from real existing domains and avoid conflicts when visiting the local sites.
+
+The other settings can be kept the same.
+
+### Defining a New Host
+
+After [Configuring Virtual Hosts](http://127.0.0.1:8000/developer-tools/#configuring-virtual-hosts), the final step required to be able to access the new site directory is to add the definition to the `/etc/hosts` file.
+
+1. Due to the `/etc/hosts` file permissions, open the file using Vim as a superuser: `sudo vim /etc/hosts`.
+
+2. Add a new definition to the file:
+
+```
+127.0.0.1       its.test
+```
