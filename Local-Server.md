@@ -194,3 +194,58 @@ If this happens, start once again from Step 4.
 When you get to Step 5, go to https://getcomposer.org/download/ and copy & paste the line starting with php -r "if (hash_file… into the Terminal in place of the command listed in Step 5. This will ensure that the current and latest hash is used to verify the integrity of the file.
 
 Continue the remaining instructions until installation is complete.
+
+# Drush
+
+[Drush](https://www.drush.org/) provides command-line tools for Drupal Sites and is required to carry out some of the steps outlined further in these docs.
+
+## Installing Drush
+
+**Note:** If you cloned the existing site repositories, then it is likely that drush was automatically installed via the `composer.json` file in the site repository and does not need to be installed again.
+
+Drush can be installed using Composer:
+
+1. `cd` into the website root folder using Terminal.
+2. Install drush using the command: `composer require --dev drush/drush`
+
+## Drush Actions
+
+Drush can be used to carry out common maintenance procedures and other actions from the command-line.
+
+### Clear Cache
+
+```
+drush cr
+```
+
+### One Time Login
+
+If a user is unable to login for some reason, it is possible to send them a one-time login using drush uli. If successful, it will output a URL that the user can use to login and change their password.
+
+```
+drush uli --name=username  --uri=website-url
+```
+
+### Updb
+
+This is an alias for [updatedb](https://www.drush.org/11.x/commands/updatedb/). This essentially runs database updates like `update.php`.
+
+```
+drush updb
+```
+
+### Watchdog
+
+[Drush watchdog:show](https://www.drush.org/11.x/commands/watchdog_show/) outputs a list of errors that came up in Drupal.
+
+```
+drush watchdog:show
+```
+
+### Uninstall Module
+
+A common issue in Drupal is when you enable an outdated mod in the Extend menu and the site breaks down. In some cases it may display a `typeerror` or say the site cannot be reached right now. When this happens, it is not possible to go to the Extend menu and disable the newly enabled extension. In this case, you can use Drush to uninstall the module:
+
+```
+drush pm:uninstall module_name
+```
