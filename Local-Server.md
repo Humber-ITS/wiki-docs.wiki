@@ -80,4 +80,27 @@ Learn more about [Setting Up Virtual Hosts on macOS](https://www.git-tower.com/b
 
 ### Configuring Virtual Hosts
 
+Now that Virtual Hosts have been enabled, you can create new configurations in the `/opt/homebrew/etc/httpd/extra/httpd-vhosts.conf` file.
+
+1. Open `/opt/homebrew/etc/httpd/extra/httpd-vhosts.conf` using Vim
+
+2. Paste the below configuration for each website directory you want to host locally. Ensure you change the details as per the below explanation:
+
+```
+<VirtualHost *:80>
+    ServerName its-site.test
+    ServerAlias *.its-site.test
+    DocumentRoot "/Users/ciesinsg/Documents/Repositories/its-site/web"
+
+    <directory "/Users/ciesinsg/Documents/Repositories/its-site/web">
+        Require all granted
+        AllowOverride All
+    </directory>
+</VirtualHost>
+```
+
+**ServerName:** This is the root URL 
+**ServerAlias:** This is similar to the root URL but with a wildcard for the prefix 
+**DocumentRoot:** This is the web directory of the Drupal site 
+**Directory:** This is the same web directory as Document root
 
