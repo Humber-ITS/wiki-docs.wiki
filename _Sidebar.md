@@ -6,3 +6,4 @@
 6. [Drupal Config](https://github.com/Humber-ITS/wiki-docs/wiki/Drupal-Config)
 7. [SAML Config](https://github.com/Humber-ITS/wiki-docs/wiki/SAML-Config)
 8. [Local Server](https://github.com/Humber-ITS/wiki-docs/wiki/Local-Server)
+9. [Database](https://github.com/Humber-ITS/wiki-docs/wiki/Database)
