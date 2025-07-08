@@ -71,3 +71,5 @@ Learn more about [Creating a New Database](https://git.drupalcode.org/project/dr
 
 3. Name the new database, then select the Character Set utf8mb4 and the Collation utf8mb4_unicode_ci. Click Apply, then Apply once again.
 
+<img width="1204" alt="9-configure-schema" src="https://github.com/user-attachments/assets/f73d1033-3a63-4b95-8383-0bf31d2ed396" />
+
