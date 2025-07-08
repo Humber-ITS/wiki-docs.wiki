@@ -73,3 +73,32 @@ Learn more about [Creating a New Database](https://git.drupalcode.org/project/dr
 
 <img width="1204" alt="9-configure-schema" src="https://github.com/user-attachments/assets/f73d1033-3a63-4b95-8383-0bf31d2ed396" />
 
+### Grant User Access to Schema
+
+1. Connect to the root database which was setup in Add Root Connection.
+
+2. In the Query tab, type the following SQL command where its is replaced by the database, and itsuser@localhost is replaced by the username.
+
+```
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES
+ON its.*
+TO 'itsuser'@'localhost';
+```
+
+3. Click CMD+Enter on Mac or Ctrl+Enter on Windows to run the query.
+
+## Exporting & Importing MySQL dump
+
+A database can be backed up by exporting it to a .sql dump file. This can later be used during first deployment or to restore a website that has become corrupt or lost data.
+
+### Exporting data
+
+1. Connect to the database you are exporting.
+
+2. Click Server > Data Export.
+
+3. Checkmark the name of the database, and select "Export to Self-Contained File" in the Export Options.
+
+4. Click Start Export, and the database should export to a file similar to `date.sql`.
+
+**Note:** Ensure that you fix collation before you attempt to import this into the staging environment running an older version of SQL.
