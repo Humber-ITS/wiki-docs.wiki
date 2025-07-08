@@ -22,6 +22,16 @@ Before preparing for deployment, [backup the local website](https://github.com/H
 
 In order to prepare for deployment, both the develop and main branch needs to be pushed to origin. 
 
+### Optional: Export Config
+
+In some cases where the website has active users that submit new content, it cannot be solely maintained locally and then deployed by overwriting the production version. For this reason, it is recommended to export the config with the below command before committing the changes and pushing them to develop/main with Git.
+
+```
+drush cex
+```
+
+This allows the config to be imported with `drush deploy`. This is explained further in Updating a Live Site below.
+
 ## Importing Database
 
 Make sure the correct SQL dump is imported to the correct database. For example, for staging & production use the `57` version of the SQL dump. 
