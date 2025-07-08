@@ -1,0 +1,23 @@
+# MySQL
+
+## Installation
+
+You need to install two tools to use MySQL locally.
+
+**MySQL Workbench**
+The [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) is the software used to connect to the MySQL database.
+
+**MySQL Community Server 8.0.xx**
+The [MySQL Community Server](https://dev.mysql.com/downloads/mysql/) is the actual MySQL server you need to run locally. The MySQL Workbench can connect to this server. Currently, MySQL Workbench can only connect to MySQL Community Server 5.7.xx or 8.0.xx, so make sure you download an 8.0.xx version.
+
+## Server Setup
+
+The following instructions are for setup on Mac.
+
+### Add Root Connection
+
+The root connection will be used to connect to the local server and write queries. This can be later used to create new users and databases.
+
+1. Install the downloaded MySQL Community Server 8.0.xx. During the installation it will ask you to set a password. Use the default password option and not legacy. Type in your password carefully as the software will not ask you to verify the password.
+
+2. Open System Settings and scroll to the bottom in the left panel. Select MySQL. In the right side of the window, click Initialize database and enter your password. Once this is complete, click "Start MySQL Server".
