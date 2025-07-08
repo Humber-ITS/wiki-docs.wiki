@@ -21,3 +21,10 @@ The root connection will be used to connect to the local server and write querie
 1. Install the downloaded MySQL Community Server 8.0.xx. During the installation it will ask you to set a password. Use the default password option and not legacy. Type in your password carefully as the software will not ask you to verify the password.
 
 2. Open System Settings and scroll to the bottom in the left panel. Select MySQL. In the right side of the window, click Initialize database and enter your password. Once this is complete, click "Start MySQL Server".
+
+<img width="952" alt="1-mysql-settings" src="https://github.com/user-attachments/assets/017c5c8b-9ff9-474f-9c17-8e06bb37d0ab" />
+
+3. Open MySQL Workbench and click the + button.
+
+<img width="1136" alt="2-workbench-add" src="https://github.com/user-attachments/assets/2a80247c-3ae5-462f-bdb5-4bb8ecf59061" />
+
