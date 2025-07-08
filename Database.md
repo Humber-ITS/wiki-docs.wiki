@@ -34,3 +34,9 @@ The root connection will be used to connect to the local server and write querie
 
 5. Click "Test Connection". This should prompt a popup asking for your password. Fill it in, making sure to checkmark "Save Password" and click OK. 
 
+<img width="524" alt="4-connection-password" src="https://github.com/user-attachments/assets/7254f87c-e2a2-4099-9342-f87e253e8654" />
+
+6. If you see the below window, the connection is successful. In the Setup New Connection screen, you can now click OK and the connection will be saved. 
+
+<img width="372" alt="5-success" src="https://github.com/user-attachments/assets/68c4521a-88e0-4c86-92c7-5cdf81cd9e32" />
+
