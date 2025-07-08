@@ -40,3 +40,29 @@ The root connection will be used to connect to the local server and write querie
 
 <img width="372" alt="5-success" src="https://github.com/user-attachments/assets/68c4521a-88e0-4c86-92c7-5cdf81cd9e32" />
 
+## Create New Database
+
+Each local website requires a unique user and schema. In MySQL the schema is synomymous with database. The website is configured to use the created user to access the database.
+
+Learn more about [Creating a New Database](https://git.drupalcode.org/project/drupal/-/blob/10.1.x/core/INSTALL.mysql.txt).
+
+### Create User
+
+1. Connect to the root database which was setup in Add Root Connection.
+
+2. Click Users and Privileges in the left side menu.
+
+<img width="1136" alt="6-users" src="https://github.com/user-attachments/assets/d6618936-accd-4b48-9ae9-46a80c6b9dd4" />
+
+3. Click Create User, and then fill out the username and password.
+
+
+4. Click Apply to save the new user.
+
+**Note:** Make sure you set the host to localhost in order for the later steps to work.
+
+### Create Schema
+
+1. Connect to the root database which was setup in Add Root Connection.
+
+2. Click the Create New Schema button on the top toolbar.
