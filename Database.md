@@ -66,3 +66,8 @@ Learn more about [Creating a New Database](https://git.drupalcode.org/project/dr
 1. Connect to the root database which was setup in Add Root Connection.
 
 2. Click the Create New Schema button on the top toolbar.
+
+<img width="1204" alt="8-create-new-schema" src="https://github.com/user-attachments/assets/68ceda65-3ebb-4772-bcb0-93a506997eec" />
+
+3. Name the new database, then select the Character Set utf8mb4 and the Collation utf8mb4_unicode_ci. Click Apply, then Apply once again.
+
