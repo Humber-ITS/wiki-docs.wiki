@@ -153,3 +153,21 @@ sed -i '' s/utf8mb4/utf8/g dump-name-57.sql
 **Note 2:** SED replaces one string of text with another. In a MySQL dump file, this alters the collation defined in multiple parts of the file.
 
 ## Useful Queries
+
+### Check SQL Version
+
+```
+SELECT VERSION();
+```
+
+```
+SHOW VARIABLES LIKE "%version%"
+```
+
+### Drop Database Tables
+
+```
+SELECT CONCAT('DROP TABLE IF EXISTS `', table_name, '`;')
+FROM information_schema.tables
+WHERE table_schema = 'database_name';
+```
