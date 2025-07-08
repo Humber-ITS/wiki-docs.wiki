@@ -28,3 +28,9 @@ The root connection will be used to connect to the local server and write querie
 
 <img width="1136" alt="2-workbench-add" src="https://github.com/user-attachments/assets/2a80247c-3ae5-462f-bdb5-4bb8ecf59061" />
 
+4. Fill in the connection information as per below:
+
+<img width="912" alt="3-connection-info" src="https://github.com/user-attachments/assets/d79094fe-29e5-4099-a708-905b58ba8e23" />
+
+5. Click "Test Connection". This should prompt a popup asking for your password. Fill it in, making sure to checkmark "Save Password" and click OK. 
+
