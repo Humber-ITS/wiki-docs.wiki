@@ -4,6 +4,10 @@ A complete Drupal Website backup consists of a zip file containing the website s
 
 **Note:** If the database backup does not match the source code backup, this can result in database corruption, and a potential for many hard to diagnose errors. 
 
+# Before Backing Up
+
+It is recommended (but not required) to turn off CRON and clear the cache before making a backup. This is mostly so the processes don't overlap and result in corruption. 
+
 # Backup Source Code
 
 The sourcecode is essentially Drupal Core, and custom module and theme files which make up the website.
