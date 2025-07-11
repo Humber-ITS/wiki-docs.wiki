@@ -113,7 +113,7 @@ The other settings can be kept the same.
 
 ### Defining a New Host
 
-After [Configuring Virtual Hosts](http://127.0.0.1:8000/developer-tools/#configuring-virtual-hosts), the final step required to be able to access the new site directory is to add the definition to the `/etc/hosts` file.
+After Configuring Virtual Hosts, the final step required to be able to access the new site directory is to add the definition to the `/etc/hosts` file.
 
 1. Due to the `/etc/hosts` file permissions, open the file using Vim as a superuser: `sudo vim /etc/hosts`.
 
