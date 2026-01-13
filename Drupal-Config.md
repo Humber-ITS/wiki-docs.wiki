@@ -55,6 +55,12 @@ $databases['default']['default'] = array (
 
 Learn more about [Changing the Database Connection in Drupal's Settings.php](https://ostraining.com/blog/drupal/change-the-database-connection/#:~:text=Change%20the%20Database%20Connection%20in%20Drupal%E2%80%99s%20Settings.php%201,...%206%20Step%20%236.%20Upload%20your%20changes%20).
 
+## Deployment Identifier
+
+This variable invalidates Drupal's dependency injection container and rebuilds it whenever a new core version is detected. Prevents unexpected errors from old core scripts. 
+
+$settings['deployment_identifier'] = \Drupal::VERSION;
+
 ## Trusted-Host
 
 The trusted host settings tell the website which hosts are authorized to access the site. This is an important security measure to ensure that fraudulent hosts cannot be used to access the site or create unauthorized clones.
@@ -79,5 +85,5 @@ A Load Balancer may result in http protocol instead of https. This becomes more 
 ```
 $settings['reverse_proxy'] = TRUE;
 $settings['reverse_proxy_addresses'] = array($_SERVER['REMOTE_ADDR']);
-$settings['reverse_proxy_trusted_headers'] = \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_PROTO | \Symfony\Component\HttpFoundation\Request::HEADER_FORWARDED;
+$settings['reverse_proxy_trusted_headers'] = \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_AWS_ELB;
 ```
