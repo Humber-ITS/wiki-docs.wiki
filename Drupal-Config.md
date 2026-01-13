@@ -32,7 +32,26 @@ However, due to the specific configuration of the web servers, the server team p
 chmod 775 settings.php
 ```
 
-# Frequently Required settings.php Changes
+# Settings Variables
+
+## Database
+
+The database variable connects to a local or hosted database. 
+
+```sql
+$databases['default']['default'] = array (
+  'database' => 'databaseName',
+  'username' => 'userName',
+  'password' => 'hardPassword',
+  'prefix' => '',
+  'host' => 'hostUrl',
+  'port' => '3306',
+  'isolation_level' => 'READ COMMITTED',
+  'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
+  'driver' => 'mysql',
+  'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
+);
+```
 
 ## Trusted-Host
 
