@@ -53,6 +53,8 @@ $databases['default']['default'] = array (
 );
 ```
 
+Learn more about [Changing the Database Connection in Drupal's Settings.php](https://ostraining.com/blog/drupal/change-the-database-connection/#:~:text=Change%20the%20Database%20Connection%20in%20Drupal%E2%80%99s%20Settings.php%201,...%206%20Step%20%236.%20Upload%20your%20changes%20).
+
 ## Trusted-Host
 
 The trusted host settings tell the website which hosts are authorized to access the site. This is an important security measure to ensure that fraudulent hosts cannot be used to access the site or create unauthorized clones.
@@ -69,21 +71,6 @@ $settings['trusted_host_patterns'] = [
 ```
 
 This is an array containing multiple comma-separated lines with the various host patterns. The standard is to indent each line with two spaces. The patterns themselves are defined using REGEX.
-
-## Change the Database Connection
-
-At the bottom of the settings.php file, you can find $databases['default']['default'] which is an array containing the database connection details. On a local environment, this will point at the local MySQL database. The staging environment will also have its own database, and the same is true for the production environment.
-
-To change the database connection, change the below key-value pairs:
-
-```
-database: database name
-username: database username
-password: database password
-host: either 'localhost' or the host provided by the server team
-```
-
-Learn more about [Changing the Database Connection in Drupal's Settings.php](https://ostraining.com/blog/drupal/change-the-database-connection/#:~:text=Change%20the%20Database%20Connection%20in%20Drupal%E2%80%99s%20Settings.php%201,...%206%20Step%20%236.%20Upload%20your%20changes%20).
 
 ## Reverse-proxy Settings
 
