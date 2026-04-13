@@ -1,3 +1,44 @@
+# Drupal Updates
+
+Drupal is a widely used content management system, so it is frequently targeted by bad actors. Every couple of weeks, Drupal releases security updates to address the latest vulnerabilities which were discovered. These vulnerabilities can cause modules to leak private data, or in the worst case, they can result in hackers taking over the site, or leaking confidential data. It is very important to make sure Drupal stays up to date. 
+
+## Check Website Status
+
+One quick way to check if the site is up to date or has any errors is to go to the Status Report page:
+
+1. Click **Reports**
+2. Click **Status Report**
+
+This reveals a dashboard that shows things like warnings and errors, what versions of PHP/SQL the server uses (this is managed by the server team), and if there are updates available. 
+
+In general, a couple of warnings isn't a big deal, but if there are errors these should be addressed as soon as possible. 
+
+## Checking for Updates
+
+While the **Status Report** section can display updates, sometimes the automatic update check fails and you need to check updates manually.
+
+To check for updates, you can carry out the below steps:
+
+1. Click **Reports**
+2. Click **Available Updates**
+3. Click the **Update** button beside List
+
+This will show a list of **Drupal Core** and **Module** updates that are available. 
+
+Drupal Core updates are the most important as this includes all of the security updates. Additionally, whenever Drupal Core is updated, you should also check what module updates are available as these are usually updated any time Drupal core is updated. 
+
+## Installing Updates
+
+Updates should be done by experienced Drupal devs as this process can be complicated. The process involves:
+
+* Backing up Websites (Source code and Database)
+* Download updates using terminal commands
+* Run database updates
+* Flush cache
+* Deploy to production
+
+I will not go into detail about this as the process differs between the ITS and CAB websites, and because unexpected issues are pretty common and require research to resolve. You can learn more about this by reading Drupal docs. 
+
 # Content
 
 This section covers content on ITS websites. 
