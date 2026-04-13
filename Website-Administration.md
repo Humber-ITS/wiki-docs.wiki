@@ -1,3 +1,29 @@
+# Admin Toolbar
+
+All of the ITS websites using Drupal come with the Admin Toolbar installed. This means if you login as an admin, you will see a toolbar over the top of the site which is not visible when you login as other roles. 
+
+## Tabs for Admins and Content Editors
+
+The below tabs are mostly safe to use for admins and content editors:
+
+* **Content:** Contains all of the published and unpublished content
+* **People:** Contains the users and user roles each user is assigned to
+* **Reports:** Contains status reports and updates
+* **Help:** Contains docs for core and custom modules, or links to better documentation
+
+While you can still accidentally break a website by messing in these tabs, there are many actions you can do safely without breaking the site. 
+
+## Tabs for Web Developers
+
+The remaining tabs are primarily for web developers and should not be touched by admins or content editors: 
+
+* **Structure:** Defines content types and views (can break a piece of content) 
+* **Appearance:** Changes the website visual theme (requires PHP, Javascript, and CSS coding experience)
+* **Extend:** Installs and uninstalls modules (can result in bricking the site)
+* **Configuration:** Site title and other configuration, including custom modules (can result in bricking the site)
+
+I briefly included an example of why these sections should be avoided by anyone who isn't a Drupal developer. 
+
 # Drupal Updates
 
 Drupal is a widely used content management system, so it is frequently targeted by bad actors. Every couple of weeks, Drupal releases security updates to address the latest vulnerabilities which were discovered. These vulnerabilities can cause modules to leak private data, or in the worst case, they can result in hackers taking over the site, or leaking confidential data. It is very important to make sure Drupal stays up to date. 
