@@ -79,5 +79,16 @@ On the CAB website, users are added automatically when they login with SAML for 
 
 ## Remove User
 
-Removing the User can be done through the people tab. 
+### ITS Website
 
+Removing an ITS site user can be done through the people tab: 
+
+1. Click the **People** tab
+2. Find the user in the list, or search for them by name or email
+3. Click the user
+4. Scroll to the bottom
+5. Click Cancel account
+
+### CAB Website
+
+Removing a CAB site user is not really needed as users are managed Humber wide using Azure. This website is configured to allow existing Humber users to login as long as they have the appropriate azure group and their Humber account is active. Users will no longer be able to login if their Humber credentials become inactive, or if they are removed from the ITS group. 
