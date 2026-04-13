@@ -46,3 +46,38 @@ If content only needs to be edited and not removed, the process is very similar:
 3. Click **Edit** beside the content type you want to remove
 4. Edit the fields that need to be altered until you are happy with the changes
 5. Click **save**
+
+# People
+
+The People tab in the admin toolbar is used to add, edit or remove user accounts from the websites. It is also used to modify what roles each person is assigned to, and what permission each role has.
+
+## Roles
+
+Each website has a mix of default and custom roles defined. Some roles like **admin** exist on both sites and have the most permissions. These roles can be dangerous in the wrong hands, and clicking the wrong thing can result in the site breaking down. Other roles like **content editor** are similar but more restricted so they can create roles, but they can't change the website configuration. In general, roles should not be changed except by Drupal devs who are familiar with the Drupal role and permission system.
+
+## Add User
+
+Users are added in different ways depending on the website. 
+
+### ITS Website
+
+On the ITS website, you can add a user using the People tab: 
+
+1. Click the **People** tab
+2. Click "+ Add user" in the top right hand corner
+3. Fill in the fields to create a user, and to assign them to a role
+
+This adds a Drupal user to the website, which means the user uses Drupal credentials to login. We do not have a lot of user roles or users defined on the ITS site because this is mainly an information site that is managed by one or two content editors or admins. 
+
+### CAB Website
+
+On the CAB website, users are added automatically when they login with SAML for the first time (using Humber Single Sign-on. In other words, users do not use standard Drupal accounts with Drupal credentials, they use their Humber credentials to login. 
+
+**Requirements:** In order to login successfully, users must be in the ITS group in Azure. 
+
+**Troubleshooting:** If they are unable to login or get an error, the first thing to check is if they are missing from the Azure group. If they are in the group but still unable to login, ask the user if they are out of country. The servers might flag users outside of Canada or using a personal VPN to sign in. Unlike personal VPNs, users using the Humber VPN should be able to login without issues. 
+
+## Remove User
+
+Removing the User can be done through the people tab. 
+
