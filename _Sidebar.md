@@ -1,5 +1,5 @@
-1. [Administration](https://github.com/Humber-ITS/wiki-docs/wiki/Website-Administration)
-2. [Home](https://github.com/Humber-ITS/wiki-docs/wiki)
+1. [Home](https://github.com/Humber-ITS/wiki-docs/wiki)
+2. [Administration](https://github.com/Humber-ITS/wiki-docs/wiki/Website-Administration)
 3. [Development](https://github.com/Humber-ITS/wiki-docs/wiki/Development)
 4. [Backup](https://github.com/Humber-ITS/wiki-docs/wiki/Backup-Website)
 5. [Deploy](https://github.com/Humber-ITS/wiki-docs/wiki/Deploying-Website)
